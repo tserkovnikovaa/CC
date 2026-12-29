@@ -36,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin:20px 0 0}foo
 </head>
 <body>
 <main>
-<a class="back" href="./">← К адвент-календарю</a>
+<a class="back" href="./#day-29">← К упражнению адвента</a>
 <article class="card">
 <header>
 <p class="eyebrow">🎄 Адвент-календарь. Карьерный самокоучинг</p>
@@ -45,7 +45,8 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin:20px 0 0}foo
 </header>
 <div class="content">
 <p class="intro">Если у вас есть карьерный вопрос, заполните небольшую форму и подпишитесь хотя бы на одну из моих площадок — <a href="https://vk.ru/id588880" target="_blank" rel="noopener">ВКонтакте</a> или <a href="https://t.me/bez_nado" target="_blank" rel="noopener">Telegram</a>. 31 декабря я случайным образом определю, кому достанется подарок. Участие в адвенте не обязательно.</p>
-<form id="gift-form" action="https://formspree.io/f/mzegokby" method="POST">
+<p class="intro"><strong>Заявки принимаются до конца дня 30 декабря (23:59 по московскому времени).</strong></p>
+<form id="gift-form" hidden action="https://formspree.io/f/mzegokby" method="POST">
 <input type="hidden" name="_subject" value="Новогодний подарок — 2027">
 <div class="fieldset">
 <label class="field" for="full-name">Имя и фамилия</label>
@@ -79,6 +80,7 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin:20px 0 0}foo
 <p id="error" role="alert" hidden></p>
 <button class="button" type="submit" id="submit">Отправить заявку</button>
 </form>
+<section class="success" id="closed" role="status" hidden><h2>Приём заявок завершён 🎄</h2><p>Спасибо всем, кто принял участие! Итоги будут объявлены 31 декабря.</p><p><a href="./#day-29">Вернуться к упражнению</a></p></section>
 <noscript><p>Для выбора площадки и отправки заявки включите JavaScript в браузере.</p></noscript>
 <section class="success" id="success" tabindex="-1" role="status" hidden>
 <h2>Спасибо! Ваша заявка принята 🎄</h2>
@@ -94,7 +96,13 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin:20px 0 0}foo
   const form=document.getElementById('gift-form');
   const vk=document.getElementById('vk'),tg=document.getElementById('tg');
   const error=document.getElementById('error'),btn=document.getElementById('submit');
-  const success=document.getElementById('success');
+  const success=document.getElementById('success'),closed=document.getElementById('closed');
+  const CLOSE_AT=Date.parse('2026-12-31T01:00:00+03:00');
+  function isClosed(now=Date.now()){return now>=CLOSE_AT;}
+  function checkClosing(){if(isClosed()){form.hidden=true;btn.disabled=true;if(success.hidden)closed.hidden=false;return true;}return false;}
+  if(!checkClosing())form.hidden=false;
+  const timer=setInterval(()=>{if(checkClosing())clearInterval(timer);},1000);
+  window.addEventListener('pageshow',checkClosing);document.addEventListener('visibilitychange',checkClosing);
   function sync(){
     const chosen=form.querySelector('input[name="Площадка"]:checked');
     const value=chosen?chosen.value:'';
@@ -121,7 +129,7 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin:20px 0 0}foo
   sync();
   form.addEventListener('submit',async function(e){
     e.preventDefault();
-    if(btn.disabled)return;
+    if(checkClosing()||btn.disabled)return;
     error.hidden=true;
     name.setCustomValidity(name.value.trim()?'':'Укажите имя и фамилию.');
     question.setCustomValidity(question.value.trim()?'':'Напишите ваш карьерный вопрос.');
@@ -134,10 +142,10 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin:20px 0 0}foo
       data.set(name.name,name.value.trim()); data.set(question.name,question.value.trim());
       const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
       if(!response.ok)throw new Error('submit failed');
-      form.reset();sync();form.hidden=true;success.hidden=false;success.focus();
+      form.reset();sync();form.hidden=true;closed.hidden=true;success.hidden=false;success.focus();
     }catch(e){
       error.textContent='Не удалось подтвердить отправку заявки. Проверьте подключение к интернету и попробуйте ещё раз. Если вы не уверены, была ли заявка получена, напишите Анастасии на одной из площадок.';
-      error.hidden=false;btn.disabled=false;btn.textContent='Отправить заявку';
+      if(!checkClosing()){error.hidden=false;btn.disabled=false;btn.textContent='Отправить заявку';}
     }
   });
 })();
