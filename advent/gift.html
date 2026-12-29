@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244d40">
+<title>Новогодний подарок — карьерная консультация</title>
+<style>
+:root{color-scheme:light;--ink:#263e36;--muted:#63736b;--green:#245747;--paper:#fffdfa;--line:#dedfd5;--gold:#bd964f;--bg:#f4f2e9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,#e1e9df 0,transparent 45%),radial-gradient(ellipse at 95% 100%,#e9dfc8 0,transparent 40%),var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:660px;margin:0 auto;padding:24px 16px 40px}
+.back{display:inline-block;color:var(--green);font-size:.92rem;text-decoration:none;margin-bottom:14px}.back:hover{text-decoration:underline}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #283b2c0d;overflow:hidden}
+header{background:#244d40;color:#fffaf0;padding:30px 28px 28px;position:relative}
+header:after{content:"";position:absolute;top:0;right:0;width:110px;height:100%;background:radial-gradient(circle at 80% 15%,#d9b668 0 2px,transparent 3px),radial-gradient(circle at 65% 35%,#d9b668 0 1px,transparent 2px),radial-gradient(circle at 88% 60%,#d9b668 0 2px,transparent 3px);pointer-events:none}
+.eyebrow{font-size:.85rem;letter-spacing:.035em;color:#eee0bb;margin:0 0 12px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.16;font-size:clamp(1.85rem,5vw,2.7rem);margin:0 0 12px}
+header p:last-child{margin:0;color:#ecf1e8;font-size:1.05rem}
+.content{padding:24px 28px 30px}.intro{margin:0 0 22px}.intro a,.privacy a,.success a,footer a{color:var(--green);text-underline-offset:3px}
+label.field,legend{display:block;font-weight:650;margin:0 0 7px;font-size:1rem}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+.fieldset{margin:0 0 22px}.hint{display:block;color:var(--muted);font-size:.85rem;margin:5px 0 0}
+input[type=text],textarea{display:block;width:100%;border:1px solid #b9c5bb;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:12px 13px;min-height:48px}
+textarea{resize:vertical;min-height:112px}input::placeholder,textarea::placeholder{color:#78867e}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #bb9550;outline-offset:3px}
+.choice{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:0 0 8px;cursor:pointer}
+input[type=radio],input[type=checkbox]{accent-color:var(--green);width:19px;height:19px;flex-shrink:0;margin:0}
+.choice:has(input:checked){border-color:var(--green);background:#eef4ec}
+.check{display:flex;align-items:flex-start;gap:11px;font-size:.93rem;line-height:1.5;margin:0 0 14px;cursor:pointer}.check input{margin-top:3px}
+.privacy{font-size:.8rem;color:var(--muted);margin:0 0 20px}.button{width:100%;background:var(--green);color:white;border:0;border-radius:10px;padding:15px 18px;font-size:1rem;font-weight:650;cursor:pointer;min-height:52px}.button:hover{background:#193f32}.button:disabled{opacity:.6;cursor:default}
+#error{color:#9a372b;font-size:.92rem;margin:0 0 12px}.success{border:1px solid #bdd0bb;background:#eef5eb;padding:22px;border-radius:12px}.success h2{font-size:1.25rem;margin:0 0 7px}.success p{margin:0 0 12px}.success p:last-child{margin:0}
+[hidden]{display:none!important}.trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+footer{text-align:center;color:var(--muted);font-size:.84rem;margin:20px 0 0}footer strong{display:block;color:var(--ink);font-size:.94rem}
+@media(max-width:420px){main{padding:16px 12px 30px}header{padding:24px 20px}.content{padding:22px 20px}.card{border-radius:16px}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← К адвент-календарю</a>
+<article class="card">
+<header>
+<p class="eyebrow">🎄 Адвент-календарь. Карьерный самокоучинг</p>
+<h1>Новогодний подарок</h1>
+<p>Индивидуальная карьерная консультация 🎁</p>
+</header>
+<div class="content">
+<p class="intro">Если у вас есть карьерный вопрос, заполните небольшую форму и подпишитесь хотя бы на одну из моих площадок — <a href="https://vk.ru/id588880" target="_blank" rel="noopener">ВКонтакте</a> или <a href="https://t.me/bez_nado" target="_blank" rel="noopener">Telegram</a>. 31 декабря я случайным образом определю, кому достанется подарок. Участие в адвенте не обязательно.</p>
+<form id="gift-form" action="https://formspree.io/f/mzegokby" method="POST">
+<input type="hidden" name="_subject" value="Новогодний подарок — 2027">
+<div class="fieldset">
+<label class="field" for="full-name">Имя и фамилия</label>
+<input id="full-name" name="Имя и фамилия" type="text" placeholder="Как к вам обращаться" autocomplete="name" required maxlength="100">
+</div>
+<fieldset>
+<legend>На какой из моих площадок вы подписаны?</legend>
+<label class="choice"><input type="radio" name="Площадка" value="ВКонтакте" required> ВКонтакте</label>
+<label class="choice"><input type="radio" name="Площадка" value="Telegram" required> Telegram</label>
+<label class="choice"><input type="radio" name="Площадка" value="Обе площадки" required> На обеих площадках</label>
+</fieldset>
+<div class="fieldset" id="vk-group" hidden>
+<label class="field" for="vk">Ссылка на вашу страницу ВКонтакте</label>
+<input id="vk" name="Профиль ВКонтакте" type="text" placeholder="vk.ru/id123456" maxlength="160" disabled aria-describedby="vk-hint" autocapitalize="none" spellcheck="false">
+<small class="hint" id="vk-hint">Чтобы я могла проверить подписку и связаться с вами.</small>
+</div>
+<div class="fieldset" id="tg-group" hidden>
+<label class="field" for="tg">Ваш ник в Telegram</label>
+<input id="tg" name="Ник Telegram" type="text" placeholder="@username" maxlength="160" disabled aria-describedby="tg-hint" autocapitalize="none" spellcheck="false">
+<small class="hint" id="tg-hint">Можно указать @username или ссылку t.me/username. Если у вас нет ника, используйте ВКонтакте или установите публичное имя пользователя в Telegram.</small>
+</div>
+<div class="fieldset">
+<label class="field" for="question">Какой карьерный вопрос вы хотели бы обсудить на консультации?</label>
+<textarea id="question" name="Карьерный запрос" required maxlength="700" placeholder="Например: хочу сменить профессию, но пока не знаю, в каком направлении двигаться." aria-describedby="question-hint"></textarea>
+<small class="hint" id="question-hint">Достаточно одного-двух предложений. Не указывайте конфиденциальные сведения о себе или других людях.</small>
+</div>
+<label class="check"><input type="checkbox" name="Одна заявка" value="Подтверждаю" required><span>Подтверждаю, что отправляю только одну заявку, даже если подписан(а) на обе площадки.</span></label>
+<label class="check"><input type="checkbox" name="Согласие" value="Да" required><span>Согласен(на) на использование указанных данных Анастасией Церковниковой для организации новогоднего подарка, проверки подписки и связи со мной по результатам.</span></label>
+<p class="privacy">Заявки передаются через сервис <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a> и не публикуются в открытом доступе. По вопросам использования данных можно написать мне на одной из площадок.</p>
+<div class="trap" aria-hidden="true"><label>Оставьте пустым<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<p id="error" role="alert" hidden></p>
+<button class="button" type="submit" id="submit">Отправить заявку</button>
+</form>
+<noscript><p>Для выбора площадки и отправки заявки включите JavaScript в браузере.</p></noscript>
+<section class="success" id="success" tabindex="-1" role="status" hidden>
+<h2>Спасибо! Ваша заявка принята 🎄</h2>
+<p>31 декабря я объявлю, кому достанется новогодний подарок. Удачи и с наступающим Новым годом!</p>
+<p><a href="./">Вернуться к упражнениям адвента</a></p>
+</section>
+</div>
+</article>
+<footer><strong>Анастасия Церковникова</strong>Психолог-консультант · Коуч · Карьерный консультант</footer>
+</main>
+<script>
+(function(){
+  const form=document.getElementById('gift-form');
+  const vk=document.getElementById('vk'),tg=document.getElementById('tg');
+  const error=document.getElementById('error'),btn=document.getElementById('submit');
+  const success=document.getElementById('success');
+  function sync(){
+    const chosen=form.querySelector('input[name="Площадка"]:checked');
+    const value=chosen?chosen.value:'';
+    for(const [input,group,active] of [[vk,'vk-group',value==='ВКонтакте'||value==='Обе площадки'],[tg,'tg-group',value==='Telegram'||value==='Обе площадки']]){
+      document.getElementById(group).hidden=!active;
+      input.disabled=!active;input.required=active;input.setCustomValidity('');
+    }
+  }
+  function vkNormalize(raw){
+    const s=raw.trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'');
+    const m=s.match(/^(?:m\.)?vk\.(?:ru|com)\/([a-z0-9_.]+)\/?(?:[?#].*)?$/i);
+    if(!m)return '';
+    return 'https://vk.ru/'+m[1].toLowerCase();
+  }
+  function tgNormalize(raw){
+    const s=raw.trim();
+    const m=s.match(/^(?:@|(?:https?:\/\/)?(?:www\.)?t\.me\/)?([a-zA-Z0-9_]{5,32})\/?$/i);
+    return m?'@'+m[1].toLowerCase():'';
+  }
+  form.querySelectorAll('input[type=radio]').forEach(r=>r.addEventListener('change',sync));
+  [vk,tg].forEach(i=>i.addEventListener('input',()=>i.setCustomValidity('')));
+  const name=document.getElementById('full-name'),question=document.getElementById('question');
+  [name,question].forEach(i=>i.addEventListener('input',()=>i.setCustomValidity('')));
+  sync();
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(btn.disabled)return;
+    error.hidden=true;
+    name.setCustomValidity(name.value.trim()?'':'Укажите имя и фамилию.');
+    question.setCustomValidity(question.value.trim()?'':'Напишите ваш карьерный вопрос.');
+    if(!vk.disabled){const val=vkNormalize(vk.value);vk.setCustomValidity(val?'':'Укажите ссылку на профиль, например vk.ru/id123456.');if(val)vk.value=val;}
+    if(!tg.disabled){const val=tgNormalize(tg.value);tg.setCustomValidity(val?'':'Укажите @username или ссылку t.me/username.');if(val)tg.value=val;}
+    if(!form.reportValidity())return;
+    btn.disabled=true;btn.textContent='Отправляем…';
+    try{
+      const data=new FormData(form);
+      data.set(name.name,name.value.trim()); data.set(question.name,question.value.trim());
+      const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
+      if(!response.ok)throw new Error('submit failed');
+      form.reset();sync();form.hidden=true;success.hidden=false;success.focus();
+    }catch(e){
+      error.textContent='Не удалось подтвердить отправку заявки. Проверьте подключение к интернету и попробуйте ещё раз. Если вы не уверены, была ли заявка получена, напишите Анастасии на одной из площадок.';
+      error.hidden=false;btn.disabled=false;btn.textContent='Отправить заявку';
+    }
+  });
+})();
+</script>
+</body>
+</html>
